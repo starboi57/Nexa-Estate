@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexa Estates | Premium Real Estate in Abuja</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Nexa <span>Estates</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-primary">Book Inspection</a>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="close-menu"><i class="fas fa-times"></i></div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact" class="btn btn-primary w-100 text-center mt-2">Book Inspection</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content reveal">
+            <span class="trust-badge"><i class="fas fa-shield-alt"></i> Trusted Property Solutions in Abuja</span>
+            <h1>Find a Place You'll Be Proud to Call Home.</h1>
+            <p>Discover premium homes, lands and investment opportunities across Abuja.</p>
+            <div class="hero-buttons">
+                <a href="#properties" class="btn btn-primary">Explore Properties</a>
+                <a href="#contact" class="btn btn-outline-light">Book an Inspection</a>
+            </div>
+        </div>
+
+        <!-- Search Filter Card -->
+        <div class="container search-container reveal">
+            <div class="search-card">
+                <div class="search-field">
+                    <label>Location</label>
+                    <select id="filter-location">
+                        <option value="all">All Locations</option>
+                        <option value="guzape">Guzape</option>
+                        <option value="maitama">Maitama</option>
+                        <option value="wuse2">Wuse 2</option>
+                        <option value="gwarinpa">Gwarinpa</option>
+                        <option value="jabi">Jabi</option>
+                        <option value="katampe">Katampe</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label>Property Type</label>
+                    <select id="filter-type">
+                        <option value="all">All Types</option>
+                        <option value="duplex">Duplex</option>
+                        <option value="terrace">Terrace</option>
+                        <option value="apartment">Apartment</option>
+                        <option value="land">Land</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label>Price Range</label>
+                    <select id="filter-price">
+                        <option value="all">Any Price</option>
+                        <option value="0-50">Under ₦50M</option>
+                        <option value="50-100">₦50M - ₦100M</option>
+                        <option value="100+">Above ₦100M</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" onclick="filterProperties()">Search Property</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section id="properties" class="section bg-light">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Featured Properties</h2>
+                <p>Explore some of our carefully selected properties across Abuja.</p>
+            </div>
+
+            <div class="properties-grid" id="properties-grid">
+                <!-- Properties will be injected here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Why Choose Nexa Estates?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="icon-box"><i class="fas fa-check-circle"></i></div>
+                    <h3>Verified Properties</h3>
+                    <p>Every property is carefully reviewed before being presented to our clients.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="icon-box"><i class="fas fa-user-tie"></i></div>
+                    <h3>Expert Guidance</h3>
+                    <p>Get professional guidance throughout your property journey.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="icon-box"><i class="fas fa-search-location"></i></div>
+                    <h3>Property Inspection</h3>
+                    <p>Schedule convenient inspections and see properties for yourself.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="icon-box"><i class="fas fa-handshake"></i></div>
+                    <h3>Trusted Service</h3>
+                    <p>We help clients make confident property decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-light about-section">
+        <div class="container split-layout">
+            <div class="split-image reveal">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1000" alt="Modern Abuja Property">
+            </div>
+            <div class="split-content reveal">
+                <h2>More Than Property. We Build Confidence.</h2>
+                <p>At Nexa Estates, we help individuals, families and investors discover valuable property opportunities across Abuja. From finding your dream home to securing land for your next investment, our goal is to make the process simple, transparent and stress-free.</p>
+                <a href="#contact" class="btn btn-primary mt-2">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <i class="fas fa-home"></i>
+                    <h3>Property Sales</h3>
+                    <p>Discover premium homes that perfectly match your lifestyle and budget.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-key"></i>
+                    <h3>Property Rentals</h3>
+                    <p>Find comfortable and secure rental properties in top Abuja locations.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-map"></i>
+                    <h3>Land Sales</h3>
+                    <p>Secure prime residential and commercial plots for your next big project.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-building"></i>
+                    <h3>Property Management</h3>
+                    <p>Professional management to maintain your property's value and appeal.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Investment Consultation</h3>
+                    <p>Expert advice to help you build a profitable real estate portfolio.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-eye"></i>
+                    <h3>Property Inspection</h3>
+                    <p>Guided physical and virtual tours of your preferred properties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section class="section investment-section reveal">
+        <div class="container text-center">
+            <h2>Invest in Abuja's Growing Property Market</h2>
+            <p>Whether you're buying your first home, securing land or expanding your property portfolio, we help you find opportunities that match your goals.</p>
+            <a href="#properties" class="btn btn-secondary mt-2">Explore Investment Opportunities</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>What Our Clients Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Working with Nexa Estates made finding our new home incredibly easy. Their team was professional from inspection to documentation."</p>
+                    <h4>— David O.</h4>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"I was looking for land in Abuja and they helped me understand the process and find a property that matched my budget."</p>
+                    <h4>— Sarah A.</h4>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Their service was transparent and professional. I would definitely recommend them."</p>
+                    <h4>— Michael E.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="section cta-section reveal">
+        <div class="container text-center">
+            <h2>Ready to Find Your Next Property?</h2>
+            <p>Let's help you take the next step.</p>
+            <div class="cta-buttons">
+                <a href="#properties" class="btn btn-primary">Browse Properties</a>
+                <a href="#" class="btn btn-whatsapp" onclick="openWhatsApp('Hi Nexa Estates, I am ready to find my next property.')"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container split-layout">
+            <div class="contact-info reveal">
+                <h2>Let's Talk About Your Property Goals</h2>
+                <div class="contact-details mt-2">
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Abuja, Nigeria</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+234 800 000 0000</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>hello@nexaestates.com</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+234 800 000 0000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form reveal">
+                <form id="inquiryForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" required placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label>I'm interested in:</label>
+                        <select id="interest" required>
+                            <option value="">Select an option</option>
+                            <option value="Buying">Buying</option>
+                            <option value="Renting">Renting</option>
+                            <option value="Land">Land</option>
+                            <option value="Property Management">Property Management</option>
+                            <option value="Investment">Investment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="message" rows="4" required placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Send Inquiry</button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Nexa <span>Estates</span></h3>
+                <p>Premium property solutions across Abuja.</p>
+                <div class="social-icons mt-2">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#properties">Properties</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Property Sales</a></li>
+                    <li><a href="#">Land Sales</a></li>
+                    <li><a href="#">Rentals</a></li>
+                    <li><a href="#">Property Management</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Abuja, Nigeria</li>
+                    <li><i class="fas fa-phone-alt"></i> +234 800 000 0000</li>
+                    <li><i class="fas fa-envelope"></i> hello@nexa.com</li>
+                    <li><i class="fab fa-whatsapp"></i> +234 800 000 0000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Nexa Estates. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Property Modal -->
+    <div class="modal" id="propertyModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-grid">
+                <div class="modal-image">
+                    <img id="modalImg" src="" alt="Property">
+                </div>
+                <div class="modal-details">
+                    <span class="badge" id="modalType">Property Type</span>
+                    <h3 id="modalTitle">Property Title</h3>
+                    <p class="location"><i class="fas fa-map-marker-alt"></i> <span id="modalLocation">Location</span></p>
+                    <h2 class="price" id="modalPrice">₦0</h2>
+                    
+                    <div class="property-amenities modal-amenities">
+                        <span><i class="fas fa-bed"></i> <span id="modalBeds">0</span> Beds</span>
+                        <span><i class="fas fa-bath"></i> <span id="modalBaths">0</span> Baths</span>
+                        <span><i class="fas fa-vector-square"></i> <span id="modalSize">0</span> sqm</span>
+                    </div>
+
+                    <div class="modal-desc">
+                        <h4>Description</h4>
+                        <p id="modalDesc">Property description goes here.</p>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" onclick="document.getElementById('propertyModal').classList.remove('active'); document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Book Inspection</button>
+                        <button class="btn btn-whatsapp" id="modalWhatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
